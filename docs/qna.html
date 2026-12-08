@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko" data-type="software" data-radius="soft" data-buttons="arrow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AzazaTool Q&amp;A: 묻고 답하기</title>
+<meta name="description" content="AzazaTool 사용 중 궁금한 점을 올리면 답변을 달아 드립니다.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f8fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<style>
+:root { --p-bg: #f6f8fb; --p-surface: #eaf0f8; --p-ink: #16202e; --p-muted: #626a76; --p-accent: #1d4ed8; --p-accent-ink: #f6f8fb; --p-action: #1d4ed8; --p-action-ink: #f6f8fb;
+  --font-display: "Instrument Sans", "IBM Plex Sans KR", system-ui, sans-serif; --font-text: "Instrument Sans", "IBM Plex Sans KR", system-ui, sans-serif; --display-weight: 500; --display-tracking: -0.028em; }
+:lang(ko) :is(h1, h2, p, li, a, span, td, label) { word-break: keep-all; }
+.doc { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.doc h1 { font-size: var(--t-h2); margin: 0 0 var(--s-3); }
+.nav__logo img { width: 28px; height: 28px; }
+.bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: var(--s-6) 0 var(--s-4); }
+.bar .grow { flex: 1; }
+.qlist { width: 100%; border-collapse: collapse; font-size: 15px; }
+.qlist th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.qlist td { padding: 14px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.qlist td.n, .qlist th.n { width: 56px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qlist td.d, .qlist th.d { width: 150px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.qlist td.w, .qlist th.w { width: 120px; }
+.qlist a { color: inherit; text-decoration: none; } .qlist a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: 2px; }
+.tag.ok { background: #dcfce7; color: #166534; } .tag.wait { background: #eef2f7; color: #5b6778; }
+.pager { display: flex; gap: 6px; justify-content: center; margin-top: var(--s-5); }
+.pager button { min-width: 36px; height: 36px; border: 1px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; font: inherit; }
+.pager button[aria-current="page"] { background: var(--p-accent); color: #fff; border-color: var(--p-accent); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: var(--s-6); }
+.post h2 { margin: 0 0 6px; font-size: 24px; }
+.meta { color: var(--muted); font-size: 14px; margin-bottom: var(--s-5); }
+.body { white-space: pre-wrap; line-height: 1.75; overflow-wrap: anywhere; }
+.ans { margin-top: var(--s-6); background: var(--p-surface); border-radius: 12px; padding: var(--s-5); }
+.ans b { display: block; margin-bottom: 6px; }
+form.f { display: grid; gap: 14px; max-width: 760px; }
+.f .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.f label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.f input, .f textarea { font: inherit; color: var(--p-ink); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.f textarea { min-height: 220px; resize: vertical; line-height: 1.6; }
+.f input:focus-visible, .f textarea:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 1px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: var(--s-5); }
+.btn2 { font: inherit; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--p-ink); }
+.btn2.pri { background: var(--p-accent); color: #fff; border-color: var(--p-accent); }
+.btn2.danger { color: #b42318; }
+.btn2:disabled { opacity: .55; cursor: default; }
+.msg { margin-top: 10px; font-size: 14px; min-height: 1.2em; } .msg.bad { color: #b42318; } .msg.ok { color: #166534; }
+.note { font-size: 13px; color: var(--muted); }
+.inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.inline input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+@media (max-width: 639px) { .qlist th.w, .qlist td.w, .qlist th.d { display: none; } .qlist td.d { display: block; padding-top: 0; border: 0; } .f .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav__bar">
+  <a class="nav__logo" href="index.html"><img src="logo.svg" alt="" width="28" height="28">AzazaTool</a>
+  <span style="flex:1"></span>
+  <a class="btn btn--primary" href="https://github.com/dlwlrmadltnsrks/Urban/releases/latest/download/AzazaTool-win64.zip">무료로 내려받기</a>
+</div></header>
+<main class="doc"><div class="wrap">
+  <h1>Q&amp;A</h1>
+  <p class="note">AzazaTool 을 쓰다가 궁금한 점을 남기면 답변을 달아 드립니다. 글을 쓸 때 정한 비밀번호로 고치거나 지울 수 있습니다.
+    <a class="link" href="index.html">첫 페이지로</a></p>
+  <div id="app" aria-live="polite"></div>
+</div></main>
+<script>
+"use strict";
+const FALLBACK = "https://script.google.com/macros/s/AKfycbz0_y7_VEcZZ7CJ94f_7dtxAItQjqz9IrvUvYCExs-22qMMdSnKXHCfuqhfGEN-S6x4/exec";
+let SERVER = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+async function server() {
+  if (SERVER) return SERVER;
+  try {
+    const r = await fetch("https://raw.githubusercontent.com/dlwlrmadltnsrks/Urban/main/%EC%84%A4%EC%A0%95.json", {cache: "no-store"});
+    SERVER = (await r.json()).server || FALLBACK;
+  } catch (e) { SERVER = FALLBACK; }
+  return SERVER;
+}
+async function api(a, body) {
+  const r = await fetch(await server(), {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(Object.assign({a}, body || {}))});
+  return r.json();
+}
+function go(q) { history.pushState(null, "", "qna.html" + (q ? "?" + q : "")); route(); }
+window.addEventListener("popstate", route);
+function params() { return new URLSearchParams(location.search); }
+function say(el, kind, text) { el.className = "msg " + (kind || ""); el.textContent = text || ""; }
+
+async function route() {
+  const p = params();
+  if (p.get("write") !== null) return writeView();
+  if (p.get("edit")) return writeView(+p.get("edit"));
+  if (p.get("no")) return postView(+p.get("no"));
+  return listView(+(p.get("page") || 1));
+}
+
+async function listView(page) {
+  const app = $("#app");
+  app.innerHTML = `<div class="bar"><span class="grow note" id="cnt">불러오는 중…</span><button class="btn2 pri" id="w">질문하기</button></div><div id="lst"></div><div class="pager" id="pg"></div>`;
+  $("#w").onclick = () => go("write");
+  let r;
+  try { r = await api("qna_list", {page}); } catch (e) { $("#cnt").textContent = "목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."; return; }
+  if (!r.ok) { $("#cnt").textContent = r.msg || "목록을 불러오지 못했습니다."; return; }
+  $("#cnt").textContent = `질문 ${r.total.toLocaleString()}개`;
+  if (!r.items.length) { $("#lst").innerHTML = `<div class="empty">아직 질문이 없습니다. 첫 질문을 남겨 주세요.</div>`; return; }
+  $("#lst").innerHTML = `<table class="qlist"><thead><tr><th class="n">번호</th><th>제목</th><th class="w">이름</th><th class="d">날짜</th></tr></thead><tbody>${r.items.map(x =>
+    `<tr><td class="n">${x.no}</td><td><a href="qna.html?no=${x.no}" data-no="${x.no}">${esc(x.title)}</a><span class="tag ${x.answered ? "ok" : "wait"}">${x.answered ? "답변 완료" : "답변 대기"}</span></td><td class="w">${esc(x.name)}</td><td class="d">${esc(x.at)}</td></tr>`).join("")}</tbody></table>`;
+  $("#lst").querySelectorAll("a[data-no]").forEach(a => a.onclick = ev => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); go("no=" + a.dataset.no); });
+  const pages = Math.max(1, Math.ceil(r.total / r.per));
+  if (pages > 1) {
+    $("#pg").innerHTML = Array.from({length: pages}, (_, i) => `<button ${i + 1 === page ? 'aria-current="page"' : ""} data-p="${i + 1}">${i + 1}</button>`).join("");
+    $("#pg").querySelectorAll("button").forEach(b => b.onclick = () => go("page=" + b.dataset.p));
+  }
+}
+
+async function postView(no) {
+  const app = $("#app");
+  app.innerHTML = `<div class="bar"><button class="btn2" id="bk">← 목록</button></div><div class="card post" id="pv">불러오는 중…</div>`;
+  $("#bk").onclick = () => go("");
+  const r = await api("qna_get", {no}).catch(() => ({ok: false, msg: "글을 불러오지 못했습니다."}));
+  if (!r.ok) { $("#pv").textContent = r.msg || "글을 불러오지 못했습니다."; return; }
+  const x = r.item;
+  $("#pv").innerHTML = `<h2>${esc(x.title)}</h2><div class="meta">${esc(x.name)} · ${esc(x.at)}${x.edited ? ` · 고침 ${esc(x.edited)}` : ""}</div>
+    <div class="body">${esc(x.body)}</div>
+    ${x.answer ? `<div class="ans"><b>답변 · 임현호${x.answer_at ? ` <span class="note">${esc(x.answer_at)}</span>` : ""}</b><div class="body">${esc(x.answer)}</div></div>` : `<div class="ans"><b>답변 대기</b><span class="note">답변이 달리면 여기에 보입니다.</span></div>`}
+    <div class="acts"><button class="btn2" id="ed">고치기</button><button class="btn2 danger" id="dl">지우기</button><span class="grow"></span><button class="btn2" id="adm" style="margin-left:auto">관리자 답변</button></div>
+    <div id="box"></div><div class="msg" id="m"></div>`;
+  const box = $("#box"), m = $("#m");
+  const pwBox = (label, fn) => {
+    box.innerHTML = `<div class="inline"><label for="pw1">${label}</label><input id="pw1" type="password" autocomplete="off" maxlength="40"><button class="btn2 pri" id="ok1">확인</button></div>`;
+    $("#pw1").focus();
+    const run = async () => { const pw = $("#pw1").value; if (!pw) return; $("#ok1").disabled = true; try { await fn(pw); } finally { const b = $("#ok1"); if (b) b.disabled = false; } };
+    $("#ok1").onclick = run; $("#pw1").onkeydown = e => { if (e.key === "Enter") run(); };
+  };
+  $("#ed").onclick = () => pwBox("글 비밀번호", async pw => {
+    const c = await api("qna_check", {no, pw});
+    if (!c.ok) return say(m, "bad", c.msg);
+    sessionStorage.setItem("qna_pw_" + no, pw);
+    go("edit=" + no);
+  });
+  $("#dl").onclick = () => pwBox("지우려면 글 비밀번호", async pw => {
+    const c = await api("qna_del", {no, pw});
+    if (!c.ok) return say(m, "bad", c.msg);
+    go("");
+  });
+  $("#adm").onclick = () => {
+    box.innerHTML = `<form class="f" id="af" style="margin-top:14px"><div class="two"><label>AzazaTool 아이디<input id="aid" autocomplete="username"></label><label>비밀번호<input id="apw" type="password" autocomplete="current-password"></label></div>
+      <label>답변<textarea id="atx">${esc(x.answer || "")}</textarea></label><div class="acts" style="margin:0"><button class="btn2 pri" type="submit">답변 저장</button><button class="btn2 danger" type="button" id="hide">이 글 숨기기</button></div>
+      <p class="note">구글 시트 「설정」 탭의 「관리자」 칸에 적은 아이디만 답변할 수 있습니다. 시트 「Q&amp;A」 탭의 「답변」 칸에 직접 적어도 됩니다.</p></form>`;
+    const send = async extra => {
+      const id = $("#aid").value.trim(), pw = $("#apw").value;
+      if (!id || !pw) return say(m, "bad", "아이디와 비밀번호를 넣어 주세요.");
+      say(m, "", "확인하는 중…");
+      const h = await pwHash(id, pw);
+      const c = await api("qna_answer", Object.assign({no, id, pw: h, answer: $("#atx").value}, extra || {}));
+      if (!c.ok) return say(m, "bad", c.msg);
+      extra && extra.hide ? go("") : postView(no);
+    };
+    $("#af").onsubmit = e => { e.preventDefault(); send(); };
+    $("#hide").onclick = () => send({hide: true});
+  };
+}
+
+/* 프로그램과 같은 방식: PBKDF2-SHA256 · 소금 "DrawingTool|아이디(소문자)" · 10만 번 → hex */
+async function pwHash(uid, pw) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: enc.encode("DrawingTool|" + uid.trim().toLowerCase()), iterations: 100000}, key, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function writeView(editNo) {
+  const app = $("#app");
+  let cur = null;
+  if (editNo) {
+    const r = await api("qna_get", {no: editNo}).catch(() => ({ok: false}));
+    if (!r.ok) { app.textContent = "글을 불러오지 못했습니다."; return; }
+    cur = r.item;
+  }
+  app.innerHTML = `<div class="bar"><button class="btn2" id="bk">← ${editNo ? "글로" : "목록"}</button></div>
+    <form class="f card" id="wf" novalidate>
+      ${editNo ? "" : `<div class="two"><label>이름 (별명)<input id="wn" maxlength="20" autocomplete="nickname" required></label><label>비밀번호 (글 고치기 · 지우기에 씀)<input id="wp" type="password" maxlength="40" autocomplete="new-password" required></label></div>`}
+      <label>제목<input id="wt" maxlength="80" required value="${esc(cur ? cur.title : "")}"></label>
+      <label>내용<textarea id="wb" maxlength="4000" required placeholder="어떤 도구에서, 무엇을 하다가, 어떻게 됐는지 적어 주세요…">${esc(cur ? cur.body : "")}</textarea></label>
+      <div class="hp" aria-hidden="true"><label>홈페이지<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+      <p class="note">누구나 볼 수 있는 글입니다. 전화번호 · 계정 비밀번호 같은 개인정보는 적지 마세요.</p>
+      <div class="acts" style="margin:0"><button class="btn2 pri" type="submit" id="ws">${editNo ? "고친 글 저장" : "올리기"}</button></div>
+      <div class="msg" id="m"></div>
+    </form>`;
+  $("#bk").onclick = () => go(editNo ? "no=" + editNo : "");
+  $(editNo ? "#wt" : "#wn").focus();
+  $("#wf").onsubmit = async e => {
+    e.preventDefault();
+    const m = $("#m"), b = $("#ws");
+    const body = {title: $("#wt").value.trim(), body: $("#wb").value.trim()};
+    if (editNo) { body.no = editNo; body.pw = sessionStorage.getItem("qna_pw_" + editNo) || ""; }
+    else { body.name = $("#wn").value.trim(); body.pw = $("#wp").value; body.hp = $("#hp").value; }
+    if (!editNo && !body.name) return say(m, "bad", "이름(별명)을 적어 주세요.");
+    if (!editNo && body.pw.length < 4) return say(m, "bad", "비밀번호는 4자 이상으로 정해 주세요.");
+    if (!body.title) return say(m, "bad", "제목을 적어 주세요.");
+    if (body.body.length < 2) return say(m, "bad", "내용을 적어 주세요.");
+    b.disabled = true; say(m, "", "올리는 중…");
+    try {
+      const r = await api(editNo ? "qna_edit" : "qna_post", body);
+      if (!r.ok) { b.disabled = false; return say(m, "bad", r.msg); }
+      if (editNo) sessionStorage.removeItem("qna_pw_" + editNo);
+      go(r.no ? "no=" + r.no : (editNo ? "no=" + editNo : ""));
+    } catch (err) { b.disabled = false; say(m, "bad", "올리지 못했습니다. 잠시 뒤 다시 해 주세요."); }
+  };
+}
+route();
+</script>
+</body>
+</html>
