@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><clipPath id="t"><rect x="20" y="20" width="216" height="216" rx="44"/></clipPath></defs><g clip-path="url(#t)"><rect x="20" y="20" width="216" height="216" rx="44" fill="#2f6fb0"/>
+<g stroke="#ffd166" stroke-width="9" stroke-linecap="round"><path d="M70 50 L84 68"/><path d="M110 32 L112 54"/><path d="M40 92 L62 98"/></g>
+<g transform="rotate(20 128 150) translate(14 0)"><rect x="96" y="160" width="74" height="110" rx="12" fill="#ffd166"/>
+  <path d="M80 118 H186 V160 a26 26 0 0 1 -26 26 H106 a26 26 0 0 1 -26 -26 Z" fill="#ffd166" stroke="#2f6fb0" stroke-width="5"/>
+  <rect x="78" y="84" width="28" height="70" rx="14" fill="#ffd166" stroke="#2f6fb0" stroke-width="5"/><rect x="104" y="74" width="28" height="70" rx="14" fill="#ffd166" stroke="#2f6fb0" stroke-width="5"/><rect x="130" y="76" width="28" height="70" rx="14" fill="#ffd166" stroke="#2f6fb0" stroke-width="5"/><rect x="156" y="86" width="28" height="70" rx="14" fill="#ffd166" stroke="#2f6fb0" stroke-width="5"/>
+  <path d="M60 124 a16 16 0 0 1 16 -16 h34 a22 22 0 0 1 22 22 v0 a20 20 0 0 1 -20 20 h-36 a16 16 0 0 1 -16 -16 z" fill="#ffd166" stroke="#2f6fb0" stroke-width="5" transform="translate(6 18)"/>
+  <rect x="96" y="206" width="74" height="9" rx="4" fill="#ffffff"/></g><polygon points="200.0,42.0 204.5,57.5 220.0,62.0 204.5,66.5 200.0,82.0 195.5,66.5 180.0,62.0 195.5,57.5" fill="#ffffff"/></g></svg>

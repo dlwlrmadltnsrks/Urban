@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko" data-type="software" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AzazaTool 개인정보 처리 안내</title>
+<meta name="description" content="AzazaTool이 회원가입 때 모으는 정보와 쓰는 곳, 지우는 방법.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f8fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<style>
+:root { --p-bg: #f6f8fb; --p-surface: #eaf0f8; --p-ink: #16202e; --p-muted: #626a76; --p-accent: #1d4ed8; --p-accent-ink: #f6f8fb; --p-action: #1d4ed8; --p-action-ink: #f6f8fb;
+  --font-display: "Instrument Sans", "IBM Plex Sans KR", system-ui, sans-serif; --font-text: "Instrument Sans", "IBM Plex Sans KR", system-ui, sans-serif; --display-weight: 500; --display-tracking: -0.028em; }
+:lang(ko) :is(h1, h2, p, li, a, span) { word-break: keep-all; }
+.doc { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.doc h1 { font-size: var(--t-h2); margin: 0 0 var(--s-4); }
+.rel { list-style: none; margin: var(--s-7) 0 0; padding: 0; }
+.rel > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-5); padding: var(--s-5) 0; border-top: 1px solid var(--line); }
+.rel__v { font-weight: 500; } .rel__v time { display: block; color: var(--muted); font-size: 14px; font-weight: 400; }
+.rel ul { margin: 0; padding-left: 18px; display: grid; gap: var(--s-2); }
+.nav__logo img { width: 28px; height: 28px; }
+@media (max-width: 639px) { .rel > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); } }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav__bar">
+  <a class="nav__logo" href="index.html"><img src="logo.svg" alt="" width="28" height="28">AzazaTool</a>
+  <span style="flex:1"></span>
+  <a class="btn btn--primary" href="https://github.com/dlwlrmadltnsrks/Urban/releases/latest/download/AzazaTool-win64.zip">무료로 내려받기</a>
+</div></header>
+<main class="doc"><div class="wrap" style="max-width:760px">
+  <h1>개인정보 처리 안내</h1>
+  <p class="muted">회원가입 때 동의하는 내용과 같습니다. <a class="link" href="index.html">첫 페이지로</a></p>
+  <div class="faq" style="margin-top:var(--s-7)">
+    <div class="faq__item"><h2 style="font-size:var(--t-lead);margin:0">모으는 것</h2><p>이름 · 아이디 · 비밀번호 · 업계 · PC 번호. 소속과 소개해 준 분은 넣은 경우만 모읍니다.</p></div>
+    <div class="faq__item"><h2 style="font-size:var(--t-lead);margin:0">쓰는 곳</h2><p>본인 확인, PC 대수 관리, 문의 답변에만 씁니다. 다른 곳에 주지 않습니다.</p></div>
+    <div class="faq__item"><h2 style="font-size:var(--t-lead);margin:0">비밀번호</h2><p>PC에서 바꿔서 보내고 한 번 더 암호화해 저장합니다. 관리자도 볼 수 없습니다.</p></div>
+    <div class="faq__item"><h2 style="font-size:var(--t-lead);margin:0">보관 · 삭제</h2><p>프로그램 설정 → 계정 → 회원 탈퇴를 누르고 비밀번호를 넣으면 서버의 이름 · 아이디 · 소속 · PC 목록 · 사용 기록을 바로 모두 지웁니다. 내 PC에 저장한 결과 파일은 그대로 남습니다.</p></div>
+  </div>
+</div></main>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

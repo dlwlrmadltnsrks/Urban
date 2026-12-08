@@ -1,162 +1,399 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AzazaTool — 엔지니어링 실무 도구 모음</title>
-<meta name="description" content="지적 · 용도지역 SHP 를 CAD 도면으로, 토지조서 · 농지산지 조서 · 관리계획도 · 가구 및 획지 조서 · 도로 중심선과 위치도를 몇 분 만에. 도시 · 토목 · 교통 실무자를 위한 무료 도구 모음.">
-<meta property="og:title" content="AzazaTool — 엔지니어링 실무 도구 모음"><meta property="og:description" content="반복 작업은 맡기세요. 무료 · 윈도우 10/11"><meta property="og:image" content="https://azazatool.kr/launcher.png"><meta property="og:url" content="https://azazatool.kr/">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48ZGVmcz48Y2xpcFBhdGggaWQ9InQiPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIyMTYiIHJ4PSI0NCIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjIxNiIgcng9IjQ0IiBmaWxsPSIjMmY2ZmIwIi8+CjxnIHN0cm9rZT0iI2ZmZDE2NiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik03MCA1MCBMODQgNjgiLz48cGF0aCBkPSJNMTEwIDMyIEwxMTIgNTQiLz48cGF0aCBkPSJNNDAgOTIgTDYyIDk4Ii8+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgyMCAxMjggMTUwKSB0cmFuc2xhdGUoMTQgMCkiPjxyZWN0IHg9Ijk2IiB5PSIxNjAiIHdpZHRoPSI3NCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMiIgZmlsbD0iI2ZmZDE2NiIvPgogIDxwYXRoIGQ9Ik04MCAxMTggSDE4NiBWMTYwIGEyNiAyNiAwIDAgMSAtMjYgMjYgSDEwNiBhMjYgMjYgMCAwIDEgLTI2IC0yNiBaIiBmaWxsPSIjZmZkMTY2IiBzdHJva2U9IiMyZjZmYjAiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxyZWN0IHg9Ijc4IiB5PSI4NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTA0IiB5PSI3NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTMwIiB5PSI3NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTU2IiB5PSI4NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTYwIDEyNCBhMTYgMTYgMCAwIDEgMTYgLTE2IGgzNCBhMjIgMjIgMCAwIDEgMjIgMjIgdjAgYTIwIDIwIDAgMCAxIC0yMCAyMCBoLTM2IGExNiAxNiAwIDAgMSAtMTYgLTE2IHoiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2IDE4KSIvPgogIDxyZWN0IHg9Ijk2IiB5PSIyMDYiIHdpZHRoPSI3NCIgaGVpZ2h0PSI5IiByeD0iNCIgZmlsbD0iI2ZmZmZmZiIvPjwvZz48cG9seWdvbiBwb2ludHM9IjIwMC4wLDQyLjAgMjA0LjUsNTcuNSAyMjAuMCw2Mi4wIDIwNC41LDY2LjUgMjAwLjAsODIuMCAxOTUuNSw2Ni41IDE4MC4wLDYyLjAgMTk1LjUsNTcuNSIgZmlsbD0iI2ZmZmZmZiIvPjwvZz48L3N2Zz4=">
+<html lang="ko" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AzazaTool: 도시·토목·교통 실무자를 위한 도면·조서 도구</title>
+<meta name="description" content="지적·용도지역 SHP를 CAD 도면으로, 구역계 하나로 토지조서와 농지·산지 조서를 만드는 윈도우 프로그램. 가입하면 무료로 씁니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AzazaTool: 도시·토목·교통 실무자를 위한 도면·조서 도구">
+<meta property="og:description" content="반복하던 도면·조서 작업을 몇 분으로. 무료, 윈도우 10/11.">
+<meta property="og:image" content="https://azazatool.kr/share.jpg">
+<meta property="og:url" content="https://azazatool.kr/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f8fb">
+<link rel="canonical" href="https://azazatool.kr/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-:root{--bg:#f4f6f9;--panel:#fff;--line:#e3e8ef;--text:#17212f;--text2:#34404f;--muted:#5b6778;--soft:#f1f4f8;--acc:#2563eb;--accSoft:#e8effd;--yel:#ffc93c;--shadow:0 1px 2px rgba(18,26,39,.06),0 6px 20px rgba(18,26,39,.05)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--text);font-size:15px;line-height:1.6}
-a{color:var(--acc)}.w{max-width:1160px;margin:0 auto;padding:0 24px}
-nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}nav .w{display:flex;align-items:center;height:62px;gap:24px}
-nav .lo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--text);text-decoration:none}nav .lo img{width:30px}nav .m{display:flex;gap:22px}nav .m a{color:var(--text2);text-decoration:none;font-size:14px}nav .m a:hover{color:var(--acc)}nav .sp{flex:1}
-.dl{background:var(--acc);color:#fff!important;padding:9px 16px;border-radius:9px;font-weight:700;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(160deg,#1e40af,#2563eb 60%,#3b82f6);color:#fff;padding:60px 0 0;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:end}
-.tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:20px;font-size:13px}
-.hero h1{font-size:44px;line-height:1.25;margin:18px 0 14px;letter-spacing:-1px}.hero h1 em{font-style:normal;color:var(--yel)}
-.hero p{opacity:.92;margin:0 0 26px;font-size:16px;line-height:1.7}
-.cta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.big{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1e40af;font-weight:800;padding:15px 26px;border-radius:12px;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);text-decoration:none}.big svg{width:20px;height:20px}
-.ghost{border:1px solid rgba(255,255,255,.5);color:#fff;padding:14px 20px;border-radius:12px;font-weight:700;text-decoration:none}
-.small{font-size:12.5px;opacity:.85;margin-bottom:60px}
-.shot{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 50px rgba(0,0,0,.3);border:6px solid rgba(255,255,255,.18);border-bottom:0}.shot img{width:100%;display:block}
-.stats{display:flex;background:var(--panel);border-radius:14px;box-shadow:var(--shadow);transform:translateY(-34px)}
-.stats div{flex:1;padding:18px 22px;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats b{display:block;font-size:21px;color:var(--acc)}.stats span{color:var(--muted);font-size:13px}
-section{padding:10px 0 50px}h2{font-size:28px;margin:10px 0 6px;letter-spacing:-.5px}.lead{color:var(--muted);margin:0 0 24px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.ti{width:40px;height:40px;border-radius:10px;background:var(--accSoft);display:flex;align-items:center;justify-content:center}.ti svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tc h3{margin:12px 0 6px;font-size:16px}.tc h3 .tag{background:#fff4d1;color:#7a5600;border:0;font-size:11px;padding:1px 7px;margin-left:6px;vertical-align:2px}
-.tc p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.6}
-.io{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:10px}.io span{background:var(--soft);border:1px solid var(--line);padding:3px 8px;border-radius:6px;color:var(--text2);font-weight:700}
-.tc ul{margin:auto 0 0;padding:10px 0 0 16px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--text2);line-height:1.7}
-.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--text2);font-size:14px;margin-top:18px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin:20px 0}.feat img{width:100%;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
-.feat ul{padding:0;list-style:none;line-height:2.1;color:var(--text2)}.feat li:before{content:"✓  ";color:var(--acc);font-weight:800}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.steps div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}.steps>div>b{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;align-items:center;justify-content:center}
-.steps h3{margin:10px 0 4px;font-size:16px}.steps p{color:var(--muted);font-size:13.5px;margin:0}
-details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:var(--text2);margin:10px 0 0}
-.rel{display:grid;gap:10px}.rel>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.rel time{color:var(--muted);font-size:12px;margin-left:8px}.rel ul{margin:6px 0 0;padding-left:18px;color:var(--text2);font-size:14px}
-.rel>div:nth-child(n+5){display:none}.rel.all>div{display:block}.more{margin-top:10px;background:none;border:1px solid var(--line);border-radius:9px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--text2)}
-.pv{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 30px;font-size:14px;color:var(--text2)}.pv b{display:block;color:var(--text);margin-bottom:2px}
-footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0;color:var(--muted);font-size:13px}footer .w{display:flex;gap:16px;flex-wrap:wrap;align-items:center}footer img{width:22px}
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.hero .w,.feat{grid-template-columns:1fr}.hero h1{font-size:34px}nav .m{display:none}.stats{flex-wrap:wrap}.stats div{flex:1 1 50%;border-bottom:1px solid var(--line)}}
-@media (max-width:600px){.grid,.steps,.pv{grid-template-columns:1fr}.hero h1{font-size:28px}.w{padding:0 16px}}
-</style></head><body>
-<nav><div class="w"><a class="lo" href="#"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48ZGVmcz48Y2xpcFBhdGggaWQ9InQiPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIyMTYiIHJ4PSI0NCIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjIxNiIgcng9IjQ0IiBmaWxsPSIjMmY2ZmIwIi8+CjxnIHN0cm9rZT0iI2ZmZDE2NiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik03MCA1MCBMODQgNjgiLz48cGF0aCBkPSJNMTEwIDMyIEwxMTIgNTQiLz48cGF0aCBkPSJNNDAgOTIgTDYyIDk4Ii8+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgyMCAxMjggMTUwKSB0cmFuc2xhdGUoMTQgMCkiPjxyZWN0IHg9Ijk2IiB5PSIxNjAiIHdpZHRoPSI3NCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMiIgZmlsbD0iI2ZmZDE2NiIvPgogIDxwYXRoIGQ9Ik04MCAxMTggSDE4NiBWMTYwIGEyNiAyNiAwIDAgMSAtMjYgMjYgSDEwNiBhMjYgMjYgMCAwIDEgLTI2IC0yNiBaIiBmaWxsPSIjZmZkMTY2IiBzdHJva2U9IiMyZjZmYjAiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxyZWN0IHg9Ijc4IiB5PSI4NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTA0IiB5PSI3NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTMwIiB5PSI3NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTU2IiB5PSI4NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTYwIDEyNCBhMTYgMTYgMCAwIDEgMTYgLTE2IGgzNCBhMjIgMjIgMCAwIDEgMjIgMjIgdjAgYTIwIDIwIDAgMCAxIC0yMCAyMCBoLTM2IGExNiAxNiAwIDAgMSAtMTYgLTE2IHoiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2IDE4KSIvPgogIDxyZWN0IHg9Ijk2IiB5PSIyMDYiIHdpZHRoPSI3NCIgaGVpZ2h0PSI5IiByeD0iNCIgZmlsbD0iI2ZmZmZmZiIvPjwvZz48cG9seWdvbiBwb2ludHM9IjIwMC4wLDQyLjAgMjA0LjUsNTcuNSAyMjAuMCw2Mi4wIDIwNC41LDY2LjUgMjAwLjAsODIuMCAxOTUuNSw2Ni41IDE4MC4wLDYyLjAgMTk1LjUsNTcuNSIgZmlsbD0iI2ZmZmZmZiIvPjwvZz48L3N2Zz4=" alt="">AzazaTool</a><div class="m"><a href="#tools">도구</a><a href="#start">시작하기</a><a href="#news">새 소식</a><a href="#faq">자주 묻는 질문</a><a href="소개서.pdf">소개서</a></div><span class="sp"></span><a class="dl" href="https://github.com/dlwlrmadltnsrks/Urban/releases/latest/download/AzazaTool-win64.zip">내려받기</a></div></nav>
-<header class="hero"><div class="w"><div>
-<span class="tag">무료 · 윈도우 10/11 · <span id="ver">최신 버전</span></span>
-<h1>엔지니어링 실무,<br><em>반복 작업</em>은 맡기세요</h1>
-<p>지적 · 용도지역 SHP 를 CAD 도면으로, 토지조서 · 농지산지 조서 · 관리계획도 · 가구 및 획지 조서 · 도로 중심선과 위치도를 몇 분 만에.<br>도시 · 토목 · 교통 실무자를 위한 도구 모음입니다.</p>
-<div class="cta"><a class="big" href="https://github.com/dlwlrmadltnsrks/Urban/releases/latest/download/AzazaTool-win64.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>무료로 내려받기</a><a class="ghost" href="소개서.pdf">소개서 보기</a></div>
-<div class="small"><span id="size">약 200MB</span> · 설치 없이 압축 풀고 실행 · 업데이트 자동</div></div>
-<div class="shot"><img src="launcher.png" alt="AzazaTool 첫 화면"></div></div></header>
-<div class="w"><div class="stats"><div><b>11가지</b><span>실무 도구</span></div><div><b>DXF · DWG</b><span>CAD 로 바로</span></div><div><b>SVG · PNG</b><span>PPT · 일러스트 호환</span></div><div><b>무료</b><span>가입만 하면</span></div></div></div>
+:root {
+  --p-bg: #f6f8fb; --p-surface: #eaf0f8; --p-ink: #16202e; --p-muted: #626a76;
+  --p-accent: #1d4ed8; --p-accent-ink: #f6f8fb; --p-action: #1d4ed8; --p-action-ink: #f6f8fb;
+  --p-inv-bg: #16202e; --p-inv-surface: #232d3a; --p-inv-ink: #f6f8fb; --p-inv-muted: #989ea7;
+  --p-inv-accent: #f6f8fb; --p-inv-accent-ink: #16202e; --p-inv-action: #f6f8fb; --p-inv-action-ink: #16202e;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+/* Korean: Instrument Sans has no Hangul, so each family names a Hangul face after it */
+:root {
+  --font-display: "Instrument Sans", "IBM Plex Sans KR", system-ui, sans-serif;
+  --font-text: "Instrument Sans", "IBM Plex Sans KR", system-ui, sans-serif;
+}
+:lang(ko) :is(h1, h2, h3, p, li, dd, dt, a, span) { word-break: keep-all; }
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style>
+  /* the logo: the client's own mark */
+  .nav__logo img, .closing__links .nav__logo img { width: 28px; height: 28px; flex: none; }
 
-<section id="tools"><div class="w">
-<h2>들어 있는 도구</h2><p class="lead">필요한 것만 골라 쓰세요. 모두 한 프로그램 안에 있고, 파일은 끌어다 놓으면 됩니다.</p>
-<div class="grid">
-<div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg></div><h3>토지조서</h3><p>구역계만 넣으면 편입 필지의 토지조서를 만들어 줍니다.</p><div class="io"><span>구역계</span>→<span>엑셀·도면</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20v-7l3.5-2.5L12 13M12 20v-9l4-2.5L20 11v9"/></svg></div><h3>농지 · 산지 조서<span class="tag">베타</span></h3><p>농지보전부담금·대체산림자원조성비 조서와 전용협의도를 만듭니다.</p><div class="io"><span>구역계</span>→<span>조서·협의도</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M15 4v16"/><rect x="5.5" y="8" width="7" height="3"/><circle cx="9" cy="15" r="2"/></svg></div><h3>관리계획도<span class="tag">베타</span></h3><p>도시관리계획 기정도(CAD)와 결정조서를 만듭니다.</p><div class="io"><span>구역계</span>→<span>CAD·조서</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 10h18M10 10v11M15 3v7"/></svg></div><h3>가구 및 획지 조서<span class="tag">베타</span></h3><p>토지이용계획 CAD 를 넣으면 용도별 가구 및 획지 조서를 지정 양식으로 만들어 줍니다.</p><div class="io"><span>토지이용계획</span>→<span>엑셀</span></div></div>
-<div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M4 3c3 6 3 12 0 18M20 3c-3 6-3 12 0 18"/><path d="M12 3v3M12 9v3M12 15v3"/></svg></div><h3>도로 중심선<span class="tag">베타</span></h3><p>도로 경계 CAD 를 넣으면 경계 폭의 정중앙에 도로마다 한 줄 중심선을 그려 줍니다.</p><div class="io"><span>도로 경계</span>→<span>CAD</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg></div><h3>현황분석</h3><p>위치도·토지이용·지목 현황도를 만듭니다.</p><div class="io"><span>구역계</span>→<span>위치도·현황도</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 12h9V3M12 12l9 9"/><path d="M6 7h3"/></svg></div><h3>지적도</h3><p>지번을 필지에 맞춰 넣은 지적 도면(CAD)을 만듭니다.</p><div class="io"><span>지적 SHP</span>→<span>지번 도면</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>도면 종합툴</h3><p>수치지형도를 합치고 좌표 변환·표고·경사 분석을 합니다.</p><div class="io"><span>도엽</span>→<span>합친 도면·분석</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg></div><h3>용도지역 → CAD</h3><p>용도지역 SHP 를 색 해치 CAD 도면으로 바꿉니다.</p><div class="io"><span>SHP</span>→<span>해치 도면</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div><h3>지목 → CAD</h3><p>연속지적도를 지목별 색 해치 CAD 도면으로 바꿉니다.</p><div class="io"><span>SHP</span>→<span>해치 도면</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/></svg></div><h3>소유구분 → CAD</h3><p>국유지·공유지·사유지 색 해치 CAD 도면으로 바꿉니다.</p><div class="io"><span>SHP</span>→<span>해치 도면</span></div></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><circle cx="9" cy="10" r="2"/><path d="M21 15l-5-5-8 8"/></svg></div><h3>PPT 도우미</h3><p>열린 파워포인트에서 그림 교체 · 배치 · 크기 정리 · 그림을 표 · 글상자로 바꿉니다.</p><div class="io"><span>PPT</span>→<span>PPT</span></div></div></div>
+  /* hero: the client's own launcher screenshot as the window, cut by the frame's right and bottom */
+  .shot-win { background: #fff; border-radius: 12px; overflow: hidden;
+              box-shadow: 0 0 0 1px rgb(22 32 46 / .08), 0 24px 60px -28px rgb(22 32 46 / .45); }
+  .shot-win__bar { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-bottom: 1px solid rgb(22 32 46 / .08);
+                   font: 400 13px/1 var(--font-text); color: #5d6570; }
+  .shot-win__bar i { width: 10px; height: 10px; border-radius: 50%; background: #dfe3e8; }
+  /* the screenshot at about 60% of its pixels, so the window is cut by the frame's right and bottom edges
+     after the news column and the CAD row, never through the first cards */
+  .shot-win img { display: block; width: 960px; max-width: none; height: auto; }
+  @media (max-width: 1023px) { .shot-win img { width: 760px; } }
+  @media (max-width: 639px) { .shot-win img { width: 560px; } }
+  .res-card { width: 300px; left: var(--s-6); bottom: var(--s-6); background: #fff; color: #16202e; border-radius: 12px; padding: 14px 16px;
+              box-shadow: 0 0 0 1px rgb(22 32 46 / .08), 0 18px 40px -20px rgb(22 32 46 / .5); font: 400 14px/1.45 var(--font-text); display: grid; gap: 8px; }
+  .res-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .res-card h3 { margin: 0; font: 500 15px/1.3 var(--font-text); }
+  .res-card__line { display: flex; align-items: center; gap: 8px; color: #3b4450; }
+  .res-card__line i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #e3ecfb; color: #1d4ed8; font-style: normal; font-size: 12px; flex: none; }
+  .res-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 13px; font-weight: 500; background: #e7f4ec; color: #17673f; }
+  .res-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-<div class="feat"><img src="status.png" alt="현황분석 화면"><div><h2>위치도, 클릭 몇 번이면</h2><p class="lead">구역계를 넣으면 주변 철도 · 도로 · 반경을 알아서 그립니다.</p></div></div>
-<div class="feat"><div><h2>SHP 를 CAD 도면으로</h2><p class="lead">용도지역 · 지목 · 소유구분을 색 해치 CAD 도면으로 바꿉니다.</p></div><img src="zone.png" alt="용도지역 → CAD 화면"></div>
-</div></section>
+  /* app section: the drawing tool's real screen as one wide window, cut under a fade */
+  .app-shot { position: relative; margin-top: var(--s-7); overflow: hidden; border-radius: var(--r-lg); background: #fff;
+              border: 1px solid var(--line); box-shadow: 0 30px 60px -40px rgb(22 32 46 / .45); }
+  .app-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .app-shot::after { content: ""; position: absolute; inset: auto 0 0 0; height: 72px; background: linear-gradient(transparent, #fff); pointer-events: none; }
 
-<section id="start"><div class="w">
-<h2>시작하기</h2><p class="lead">설치는 필요 없습니다. 3단계면 끝납니다.</p>
-<div class="steps"><div><b>1</b><h3>내려받기</h3><p>위의 <a href="https://github.com/dlwlrmadltnsrks/Urban/releases/latest/download/AzazaTool-win64.zip">무료로 내려받기</a>를 누르면 항상 최신 버전이 받아집니다.</p></div>
-<div><b>2</b><h3>압축 풀고 실행</h3><p>압축 파일을 오른쪽 클릭 → <b>모두 압축 풀기</b> 한 뒤 <b>AzazaTool.exe</b> 를 실행합니다. “PC 보호” 화면이 나오면 <b>추가 정보 → 실행</b>.</p></div>
-<div><b>3</b><h3>회원가입</h3><p>이름 · 업계 · 아이디 · 비밀번호로 가입합니다. 허가되면 이후로는 자동으로 로그인됩니다.</p></div></div>
-</div></section>
+  /* tools: three groups of four, ruled rows; the diagram fills the second screen */
+  #tools .dg-panel { min-height: 360px; }
+  .tool-group > .t-label { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-3); }
+  .tool-group .ic { width: 20px; height: 20px; }
+  .tool-list { list-style: none; margin: 0; padding: 0; }
+  .tool-list li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .tool-list li:first-child { border-top: 1px solid var(--line); }
+  .tool-list b { font-weight: 500; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .tool-list li > span { font-size: 16px; line-height: 1.5; }
+  .beta { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 99px; background: #fff4d1; color: #6f4e00; font-size: 12.5px; font-weight: 500; }
 
-<section id="news"><div class="w">
-<h2>새 소식</h2><p class="lead">새 버전은 프로그램을 켤 때 자동으로 받아집니다.</p>
-<div class="rel" id="rel"><div><b>AzazaTool 1.5.46</b><time>2026-12</time>
-    <ul><li>PPT 도우미 그림 글자 읽기: 글머리 달린 문단을 글로 · 빼먹는 글자 · 띄어쓰기 · 글자색 · 굵기 바르게</li><li>배치 · 크기 정리: 와꾸에 맞출 때 보이는 부분은 다 살리고 잘린 부분을 다시 보여 채움</li></ul></div>
-<div><b>AzazaTool 1.5.45</b><time>2026-12</time>
-    <ul><li>PPT 도우미 그림 바꾸기: 구역계 파일에 구역이 여러 개여도 · 그림에 구역계가 잘려 있어도 맞춤 · 어느 구역으로 맞췄는지 표시</li></ul></div>
-<div><b>AzazaTool 1.5.44</b><time>2026-12</time>
-    <ul><li>관리계획도: 결정고시를 브이월드 고시 일련으로 바로 찾음 (서울 도시공간포털 · 토지이음 도시계획 연계)</li><li>관리계획도 도장: 블록 + 속성(EATTEDIT) · 도장끼리 안 겹치게 · 도로 기능은 고시문 또는 브이월드 등록값</li><li>지구단위계획구역 · 도시자연공원구역 · 시가화조정구역 등 추가, 지구 · 구역 지침 표시기준</li></ul></div>
-<div><b>AzazaTool 1.5.43</b><time>2026-12</time>
-    <ul><li>토지조서 · 농지 · 산지 조서: 개별공시지가가 1월 1일 기준인지 7월 1일 기준(추가공시 반영)인지 분명하게 표시</li></ul></div>
-<div><b>AzazaTool 1.5.42</b><time>2026-11</time>
-    <ul><li>도로 중심선: 폭이 바뀌는 곳에서 중심선이 계단처럼 꺾이던 것 고침</li></ul></div>
-<div><b>AzazaTool 1.5.41</b><time>2026-11</time>
-    <ul><li>새 도구 도로 중심선 (베타): 도로 경계 CAD → 경계 폭 정중앙 중심선 · 곡선 그대로 · 도로마다 한 줄</li></ul></div>
-<div><b>AzazaTool 1.5.40</b><time>2026-11</time>
-    <ul><li>도면 종합툴 표고 분석: 최고 · 최저점을 DXF 에 표시 · SHP · GPKG 에 최고최저점 레이어</li><li>가구 및 획지 조서: 양식 맞춤</li></ul></div>
-<div><b>AzazaTool 1.5.39</b><time>2026-11</time>
-    <ul><li>PPT 도우미 그림 글자 읽기: 한국어 전용 글자 인식기 — 작은 글 · 색 글도 정확하게</li><li>배치 · 크기 정리: 와꾸에 맞추면 꽉 채우고 자르기 · 와꾸 도형은 지움 · 구역계 정확히 가운데 · 확대/축소 = 보이는 범위</li><li>화면 글을 알기 쉬운 말로</li></ul></div>
-<div><b>AzazaTool 1.5.38</b><time>2026-11</time>
-    <ul><li>그림 글자 읽기 정확도: 색 칸 · 색 글씨 다시 읽기 · 같은 줄 되풀이 말로 맞추기 · 숫자+단위 칸 다시 읽기 · 예시 표 머리말 오적용 고침</li></ul></div>
-<div><b>AzazaTool 1.5.37</b><time>2026-11</time>
-    <ul><li>그림 글자 읽기: 눈금 · 격자선 있는 막대 차트 바르게 읽기 · 숫자 칸 오인 바로잡기 · 막대 위 숫자 없으면 눈금으로 어림</li></ul></div>
-<div><b>AzazaTool 1.5.36</b><time>2026-11</time>
-    <ul><li>프로그램 폴더 이름에 한글 · ★ 같은 글자가 있으면 그림 글자 읽기가 안 되던 문제 고침</li></ul></div>
-<div><b>AzazaTool 1.5.35</b><time>2026-11</time>
-    <ul><li>이름 바꿈: PPT 그림 바꾸기 → <b>PPT 도우미</b> (그림 교체 · 배치 · 크기 정리 · 그림 글자 읽기)</li><li><b>그림 글자 읽기</b>: 그림을 클릭하면 바로 읽어 진짜 <b>표 · 범례 · 글상자</b>로 — 표 그림(합계 검산) · 막대 차트 → 표 · 범례 → 도형 · 글 그림 → 글상자(색 · 굵기 · 줄바꿈 그대로)</li><li>예시 표를 같이 고르면 그 모양 · 줄이는 말대로 채움 · 고친 말은 기억 · 윈도우 자체 글자 인식 같이 사용</li></ul></div>
-<div><b>AzazaTool 1.5.33</b><time>2026-11</time>
-    <ul><li>PPT 그림 바꾸기 탭 이름: <b>그림 교체 · 배치 · 크기 정리</b></li><li>배치 · 크기 정리: 알아듣는 말 크게 늘림 — 칸 나누기(2열 · 2x2 · 격자 · 순서대로) · 자르기 풀기 · 글자 pt 키우기/줄이기 · 선 굵게/가늘게 · 그룹마다 따로 크기 · 띄어쓰기 없이도</li></ul></div>
-<div><b>AzazaTool 1.5.32</b><time>2026-11</time>
-    <ul><li>PPT 그림 바꾸기가 꺼지던 문제 고침</li><li>맞추기 · 배치: 요청 칸 글씨 잘 보이게 · 빠른 말 단추를 알기 쉬운 말로</li></ul></div>
-<div><b>AzazaTool 1.5.31</b><time>2026-11</time>
-    <ul><li>PPT 그림 바꾸기에 <b>배치 · 크기 정리</b>: 고른 그룹 · 그림을 글로 쓴 대로(비우면 알아서) 도형이나 슬라이드 빈 곳에 — 꽉 채우기 · 전부 보이게 · 구역계 가운데 · 동서/남북 넓게 · 나란히 · 축척 같게 · 간격 · 크기</li><li>비율 유지 · 글자 1pt 단위(줄바꿈 그대로) · 선 굵기 같이 · 잘린 화살표 촉 다시 붙임</li><li>지적도 · 현황분석 · 토지조서 베타 뗌</li></ul></div>
-<div><b>AzazaTool 1.5.30</b><time>2026-11</time>
-    <ul><li>첫 화면 새 구성: 도구 11개를 같은 크기 카드로 가로 3개씩 · <b>CAD 도면 · 엑셀 조서 · 그림·PPT</b> 로 묶음 · 최근 많이 쓰인 도구에 <b>BEST · 인기</b> 표시</li><li>가구 및 획지 조서가 열리지 않던 문제 고침</li></ul></div>
-<div><b>AzazaTool 1.5.29</b><time>2026-11</time>
-    <ul><li>새 도구: <b>가구 및 획지 조서</b> (베타) — 토지이용계획 CAD 의 용도 해치 · 획지선 · 도면번호 · 가구번호 · 획지번호 · 면적 · 지적을 읽어 지정 양식으로 용도별 조서 (위치 'OO동 123번지 일원')</li><li>PPT 그림 바꾸기: <b>구역계 파일</b>을 넣으면 도곽 · 배율 · 바탕 지도가 달라도 구역계 선(색 상관없음)에 맞춰 정확히 · 버튼 이름 자동 맞추기 · 같은 도곽 · 두 점 찍기 · 바꾼 뒤 예전 그림은 바로 지워 PPT 용량 그대로</li><li>관리계획도: 고시 찾기 정확도 개선 · 결정조서 번호 우선 도장 · 도로 기능은 고시문 → 브이월드 값 순</li></ul></div>
-<div><b>AzazaTool 1.5.28</b><time>2026-11</time>
-    <ul><li>PPT 그림 바꾸기: 자동으로 찾기 · 두 점 찍기 강화 — 가로세로 비율이 다른 그림, 바탕 지도가 다른 그림도 정확히</li><li>구역계(빨간 선)가 있으면 그 선, 없으면 도로 · 필지 경계 선 모양으로 맞춤 · 새 그림은 비율대로만 키우고 줄임</li></ul></div><div><b>AzazaTool 1.5.27</b><time>2026-11</time>
-    <ul><li>농지·산지 조서: 양식에 없는 감면 시설을 <b>기타</b>로 — 별표 원문 추천, 묶음(진흥지역 안/밖 · 보전/준보전)은 직접 선택 · 엑셀 같은 % 묶음에 열·행 추가(수식 자동) · 안 쓴 시설 열·행 빼기</li><li>농지 산출내역서 데이터 행이 숨고 합계가 0으로 보이던 문제 고침</li><li>PPT 그림 바꾸기: 두 점을 찍은 자리에 정확히 · 세로로 긴 그림도 잘리지 않게</li></ul></div><div><b>AzazaTool 1.5.26</b><time>2026-11</time>
-    <ul><li>도면 종합툴 표고·경사 분석: <b>표고 간격 직접 입력</b> — 0·10·30·150 처럼 불규칙한 경계값으로 나눠 실제 지형 단차에 맞춤</li><li>용어 정비 — 픽셀→격자 간격, 표고 구간→표고 간격 등 실무 용어로 통일 · 헷갈리던 버튼 정리(표고·경사는 내장 계산으로 고정)</li><li>용도지역·지목·소유구분 → CAD: 필지를 항상 <b>그룹</b>으로(분해 없이 바로 편집) · 블록 출력 제거</li></ul></div><div><b>AzazaTool 1.5.25</b><time>2026-11</time>
-    <ul><li>사용설명서 전면 개선 — 모든 도구 화면을 실제 버튼·패널에 번호 박스로 짚고(서로 겹치지 않게), 도구마다 한눈에 보이도록 한 페이지로 정리</li><li>도면 종합툴·첫 화면도 같은 박스 방식으로 통일</li><li>소개 사이트에 AzazaTool 실행 화면·가입 방법을 담은 소개서 반영</li></ul></div><div><b>AzazaTool 1.5.24</b><time>2026-11</time>
-    <ul><li>사용설명서 보강: 도구마다 「무엇을 해주나요 · 화면 짚기 · 이렇게 나옵니다(결과 예시) · 옵션」</li><li>도면 스케일바 · 방위표 통일 — 스케일바는 지시선 빼고 눈금 숫자만(끝에 m), 방위표는 한 가지로 (관리계획도 · 전용협의도 · 위치도)</li><li>소개 사이트 검색 등록 준비 (sitemap · robots)</li></ul></div><div><b>AzazaTool 1.5.23</b><time>2026-11</time>
-    <ul><li>사용설명서를 도구별로 간결하게 새로 씀 (화면 짚기 → 순서 → 옵션)</li><li>규칙·코드 설정 파일 암호화로 보호 · 소개 사이트 정리</li></ul></div><div><b>AzazaTool 1.5.22</b><time>2026-11</time>
-    <ul><li>농지 · 산지 조서 › 전용협의도: 수치지형도 레이어 골라 깔기 (교통 · 건물 · 수계 추천)</li></ul></div><div><b>AzazaTool 1.5.21</b><time>2026-11</time>
-    <ul><li>지적도 · 관리계획도: 지번이 필지 경계를 넘지 않게 (글꼴의 실제 글자 크기로 계산 · 필지 가운데로 · 큰 글자 과하지 않게)</li><li>용도지역 → CAD: 도장 크기 기본을 관리계획도와 같게 · 도장 크기 고르기</li></ul></div><div><b>AzazaTool 1.5.20</b><time>2026-11</time>
-    <ul><li>PPT 그림 바꾸기: 그룹 안의 그림 · 도형도 바꾸기 (그룹 · 순서 · 애니메이션 그대로)</li><li>토지조서 · 농지산지 조서 · 관리계획도 · 지적도: 브이월드 오픈API 자료 안내 (고시용 도면에는 직접 받은 SHP · 지자체 SHP · 측량 성과 권장)</li><li>지적도 · 농지산지 조서 · 관리계획도 [사용법] 이 그 도구 설명서만 엶 · 사용설명서 최신화</li></ul></div><div><b>AzazaTool 1.5.13 ~ 1.5.19</b><time>2026-11</time>
-    <ul><li>새 도구: 관리계획도 (베타) — 결정사항 도장이 찍힌 기정도 CAD · UPIS 결정조서 · 근거 고시 찾기 · 고시문 PDF 읽기</li><li>관리계획도: 도장 크기 · 개수 정리, 시설번호는 SHP 에서 (브이월드 오픈API 자료엔 번호 없음)</li><li>농지 · 산지 조서: 토지대장 PDF 로 소유자 확인 · 기타농지(농림부 소유) · 토지이용계획이 없을 때도 산출내역서</li><li>PPT 그림 바꾸기: 도형 자리에 그림을 비율 맞춰 넣기</li></ul></div><div><b>AzazaTool 1.5.12</b><time>2026-11</time>
-    <ul><li>새 도구: 농지 · 산지 조서 (베타) — 농지보전부담금 · 대체산림자원조성비 조서 · 전용협의도</li></ul></div><div><b>AzazaTool 1.5.11</b><time>2026-11</time>
-    <ul><li>새 로그인 · 회원가입 화면 · 가입할 때 개인정보 동의</li><li>회원 탈퇴 (설정 → 계정): 서버의 내 정보를 바로 모두 지움</li><li>사이트 주소 azazatool.kr · 사이트 새 디자인</li><li>토지조서 · 위치도 조회가 더 빠르고 안정적으로 (최종 공시지가 · 철도 노선을 서버에 저장)</li></ul></div><div><b>AzazaTool 1.5.8 ~ 1.5.10</b><time>2026-11</time>
-    <ul><li>회사망에서도 가입 · 업데이트가 되도록 고침</li><li>작업 중에는 파일 · 설정을 바꾸지 못하게 막아 오류 방지</li><li>첫 화면에 지적도 카드</li></ul></div><div><b>AzazaTool 1.5.7</b><time>2026-11</time>
-    <ul><li>새 도구: 지적도 (베타) — 필지마다 지번을 필지 방향 · 크기에 맞춰 DXF · DWG 로</li><li>모든 도구 글꼴 칸: 이 PC 의 글꼴에서 고르기 (기본 맑은 고딕)</li><li>위치도: 지도 범위 · 반경 자동 · 지도 밖 · 숨김 요소는 SVG 에 넣지 않음</li></ul></div><div><b>AzazaTool 1.5.5 · 1.5.6</b><time>2026-11</time>
-    <ul><li>위치도 SVG 를 PPT 에서 그룹을 풀어도 그대로 · 노선 이름표 · 환승역 삼태극</li><li>토지조서: 편입 최소 면적 (선이 스친 조각 빼기)</li></ul></div><div><b>AzazaTool 1.5.4</b><time>2026-11</time>
-    <ul><li>새 조회 서버(한국): 토지조서 · 현황분석의 브이월드 조회가 훨씬 빠르고 끊김이 거의 없음</li><li>토지조서: 서버 조회 수 줄임 (필지당 대개 2건)</li></ul></div><div><b>AzazaTool 1.5.3</b><time>2026-11</time>
-    <ul><li>PPT 그림 바꾸기: PPT 안 그림으로 바꾸기 · 이전 그림 · 더 정확한 맞춤</li><li>토지조서: 브이월드 연결이 끊겨도 이어서 (넓은 구역계도)</li><li>위치도: 주요 도로와 이름</li></ul></div><div><b>AzazaTool 1.5.2</b><time>2026-11</time>
-    <ul><li>현황분석 위치도: 키맵 시군 바르게 · 사업대상지 상자 가운데 · 산 · 지하철역 노선색 · 고속도로 이름 · SVG 를 PPT 에서 고치기 쉽게</li><li>PPT 그림 바꾸기: 두 점 찍기에서 확대 · 이동</li><li>용도지역 → CAD: 표에 없는 코드는 코드별 레이어, 비슷한 코드 색</li><li>표고·경사: 구역계를 넣으면 바로 사용</li></ul></div><div><b>AzazaTool 1.5.1</b><time>2026-10</time>
-    <ul><li>모든 도구 오른쪽 위 [처음부터] — 넣어 둔 파일 · 구역계 · 대상지 · 결과를 비우고 다시 시작 (설정까지 기본값으로도)</li></ul></div><div><b>AzazaTool 1.5.0</b><time>2026-10</time>
-    <ul><li>구역계 넣기 통일 (도면 종합툴 · 토지조서 · 현황분석): 작업하던 DXF · DWG 를 그대로 넣고 구역계 레이어를 골라 씀</li><li>좌표계는 파일에서 읽고, 그 자리 이름으로 확인 · 바꾸기</li><li>도면 종합툴 · PPT 그림 바꾸기 정식 버전</li><li>현황분석: 사업지구로 고르면 고시 경계와 다를 수 있다는 안내</li></ul></div><div><b>AzazaTool 1.4.2</b><time>2026-10</time>
-    <ul><li>PPT 그림 바꾸기를 열면 화면이 멈추던 문제 고침</li></ul></div><div><b>AzazaTool 1.4.1</b><time>2026-10</time>
-    <ul><li>업데이트 중 파일이 막히면 반쯤 바뀌지 않고 예전 버전 그대로 (다음에 다시 시도)</li><li>현황분석: 구역계 좌표계와 그 자리 이름을 보여 주고 고르기 — 좌표계 없는 DXF · Bessel 도 제자리에, 키맵도 바르게</li></ul></div><div><b>AzazaTool 1.4</b><time>2026-10</time>
-    <ul><li>새 화면: 첫 화면에서 기능 찾기 · 이어서 하기, 모든 도구에 단계 표시 · 세부 설정 접기 · 실행 버튼은 오른쪽 아래 하나</li><li>도면 종합툴 1.5 베타: 기능 탭 · 도엽 배치 격자 · 레이어를 누르면 미리보기에서 강조</li><li>표고·경사: 표고만 / 경사만 고르기 · 경사 구간 자동(최소값부터 5·10·15·20 간격, 간격별 구간 수 미리 보기)</li><li>도구 화면 [사용법] 은 그 도구 설명서만</li></ul></div><div><b>AzazaTool 1.3</b><time>2026-10</time>
-    <ul><li>새 도구: 현황분석 (베타) — 위치도 · 토지이용 현황도 · 지목 현황도</li><li>모든 도구를 같은 새 화면 틀로 (예전 화면도 설정에서 고를 수 있음)</li><li>PPT 그림 바꾸기: 늦게 켜지던 문제 고침</li></ul></div><div><b>AzazaTool 1.2</b><time>2026-10</time>
-    <ul><li>새 도구: PPT 그림 바꾸기 (베타) — 자른 그림을 자른 범위 그대로 새 그림으로</li></ul></div><div><b>AzazaTool 1.1.3</b><time>2026-10</time>
-    <ul><li>토지조서: 고른 연도의 공시지가가 최종 값인지 표시 (공시일 · 7월 추가공시 반영 여부)</li></ul></div><div><b>AzazaTool 1.1.2</b><time>2026-10</time>
-    <ul><li>토지조서: 지적도 좌표를 다운로드 SHP 와 같게 맞춤 (매일 자동 대조)</li><li>토지조서: 공시지가 기준일(1월 1일 / 7월 1일 추가공시) 표시 · 최근 공시지가가 빠지던 문제 고침</li><li>토지조서: '구분' 칸(산) 추가</li></ul></div><div><b>AzazaTool 1.1</b><time>2026-10</time>
-    <ul><li>새 도구: 토지조서 (베타)</li><li>첫 화면 다듬기</li></ul></div><div><b>AzazaTool 1.0</b><time>2026-10</time>
-    <ul><li>한 번 로그인으로 모든 도구 · 밝게/어둡게 화면</li><li>새 도구: 용도지역 · 지목 · 소유구분 → CAD</li><li>도면 종합툴 v1.4 베타: 구역계 안 표고·경사 따로 정리</li></ul></div></div>
-<button class="more" onclick="document.getElementById('rel').classList.add('all');this.remove()">지난 소식 더 보기</button>
-</div></section>
+  /* chapters: the client's screens in the moment's frame */
+  #flow .mo-pc__visual img { border-radius: var(--r-md); }
 
-<section id="faq"><div class="w">
-<h2>자주 묻는 질문</h2>
-<details><summary>정말 무료인가요?</summary><p>네. 회원가입만 하면 무료로 쓸 수 있습니다.</p></details>
-  <details><summary>여러 PC 에서 써도 되나요?</summary><p>한 계정으로 PC 2대까지 쓸 수 있습니다 (예: 회사 PC + 노트북). 3번째 PC 에서 로그인하면 가장 오래 안 쓴 PC 가 로그아웃됩니다. 인터넷이 없어도 마지막 확인 뒤 14일까지 쓸 수 있습니다.</p></details>
-  <details><summary>업데이트는 어떻게 하나요?</summary><p>따로 할 필요가 없습니다. AzazaTool 을 켤 때 새 버전을 확인해 받아 두고, 닫을 때 바꿉니다. 이 페이지의 다운로드 버튼도 항상 최신 버전을 받습니다.</p></details>
-  <details><summary>예전에 받은 '도면 종합툴'(DrawingTool.exe)은요?</summary><p>켜면 자동으로 AzazaTool 로 업데이트됩니다. 쓰던 바로가기(DrawingTool.exe)를 눌러도 AzazaTool 이 열립니다. 로그인 정보도 그대로입니다.</p></details>
-  <details><summary>DWG 파일도 되나요?</summary><p>PC 에 AutoCAD(LT 제외) 등 정품이나 무료 ODA File Converter 가 있으면 DWG 를 읽고 쓸 수 있습니다. 없으면 DXF 로 작업합니다.</p></details>
-  <details><summary>첫 화면이 하얗게 나오거나 안 떠요</summary><p>첫 화면은 윈도우에 들어 있는 Microsoft Edge WebView2 로 그립니다. 이게 없는 PC 에서는 자동으로 <b>간단한 화면</b>으로 열리고, 기능은 같습니다.</p></details>
-  <details><summary>탈퇴하면 정보는 어떻게 되나요?</summary><p>AzazaTool <b>설정 → 계정 → 회원 탈퇴</b>를 누르고 비밀번호를 넣으면, 서버에 있는 이름 · 아이디 · 소속 · PC 목록 · 사용 기록이 바로 모두 지워집니다. 내 PC 에 저장한 결과 파일은 그대로 남습니다.</p></details>
-</div></section>
+  /* news: release rows */
+  .rel { list-style: none; margin: 0; padding: 0; }
+  .rel li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s-5); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+  .rel li:first-child { border-top: 1px solid var(--line); }
+  .rel__v { font-weight: 500; }
+  .rel__v time { display: block; color: var(--muted); font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .rel p { margin: 0; }
+  @media (max-width: 639px) { .rel li { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); } }
 
-<section id="privacy"><div class="w">
-<h2>개인정보 처리 안내</h2><p class="lead">회원가입 때 동의하는 내용과 같습니다.</p>
-<div class="pv"><div><b>모으는 것</b>이름 · 아이디 · 비밀번호 · 업계 · PC 번호 (소속 · 소개해 준 분은 넣은 경우만)</div><div><b>쓰는 곳</b>본인 확인 · PC 대수 관리 · 문의 답변 — 다른 곳에 주지 않습니다</div>
-<div><b>비밀번호</b>PC 에서 바꿔서 보내고 한 번 더 암호화해 저장합니다. 관리자도 볼 수 없습니다.</div><div><b>보관 · 삭제</b>프로그램 설정 → 계정 → 회원 탈퇴를 누르면 바로 모두 지웁니다.</div></div>
-</div></section>
+  /* start: three step cards, each panel holding the real file or program mark it names */
+  #start .panel { --p-h: 380px; }
+  .step-panel { display: grid; place-items: center; }
+  .step-file { display: grid; justify-items: center; gap: var(--s-3); font: 500 15px/1.3 var(--font-mono); color: var(--ink); }
+  .step-file img { width: 56px; height: 56px; }
+  @media (max-width: 639px) { #start .panel { --p-h: 140px; } }
 
-<footer><div class="w"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48ZGVmcz48Y2xpcFBhdGggaWQ9InQiPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIyMTYiIHJ4PSI0NCIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjIxNiIgcng9IjQ0IiBmaWxsPSIjMmY2ZmIwIi8+CjxnIHN0cm9rZT0iI2ZmZDE2NiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik03MCA1MCBMODQgNjgiLz48cGF0aCBkPSJNMTEwIDMyIEwxMTIgNTQiLz48cGF0aCBkPSJNNDAgOTIgTDYyIDk4Ii8+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgyMCAxMjggMTUwKSB0cmFuc2xhdGUoMTQgMCkiPjxyZWN0IHg9Ijk2IiB5PSIxNjAiIHdpZHRoPSI3NCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMiIgZmlsbD0iI2ZmZDE2NiIvPgogIDxwYXRoIGQ9Ik04MCAxMTggSDE4NiBWMTYwIGEyNiAyNiAwIDAgMSAtMjYgMjYgSDEwNiBhMjYgMjYgMCAwIDEgLTI2IC0yNiBaIiBmaWxsPSIjZmZkMTY2IiBzdHJva2U9IiMyZjZmYjAiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxyZWN0IHg9Ijc4IiB5PSI4NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTA0IiB5PSI3NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTMwIiB5PSI3NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTU2IiB5PSI4NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTYwIDEyNCBhMTYgMTYgMCAwIDEgMTYgLTE2IGgzNCBhMjIgMjIgMCAwIDEgMjIgMjIgdjAgYTIwIDIwIDAgMCAxIC0yMCAyMCBoLTM2IGExNiAxNiAwIDAgMSAtMTYgLTE2IHoiIGZpbGw9IiNmZmQxNjYiIHN0cm9rZT0iIzJmNmZiMCIgc3Ryb2tlLXdpZHRoPSI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2IDE4KSIvPgogIDxyZWN0IHg9Ijk2IiB5PSIyMDYiIHdpZHRoPSI3NCIgaGVpZ2h0PSI5IiByeD0iNCIgZmlsbD0iI2ZmZmZmZiIvPjwvZz48cG9seWdvbiBwb2ludHM9IjIwMC4wLDQyLjAgMjA0LjUsNTcuNSAyMjAuMCw2Mi4wIDIwNC41LDY2LjUgMjAwLjAsODIuMCAxOTUuNSw2Ni41IDE4MC4wLDYyLjAgMTk1LjUsNTcuNSIgZmlsbD0iI2ZmZmZmZiIvPjwvZz48L3N2Zz4=" alt=""><b style="color:var(--text)">AzazaTool</b><span>문의: 임현호 (azazahhlim@naver.com)</span><span>azazatool.kr</span></div></footer>
+  /* news: the program's own news panel beside the release rows, cut to the screen */
+  .news-shot { margin-top: var(--s-6); width: min(100%, 380px); height: 360px; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: #fff; }
+  .news-shot img { display: block; width: 100%; height: auto; }
+  @media (max-width: 639px) { .news-shot { width: 100%; height: 62svh; } }
+  @media (max-width: 639px) { #tools .dg-panel { min-height: 220px; } .tool-list li { padding: 10px 0; } }
+
+  /* faq: the real marks of the programs the answers name */
+  .faq-marks { display: flex; gap: var(--s-3); margin-top: var(--s-4); }
+  .faq-marks .ic-tile { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); }
+  .faq-marks img { width: 26px; height: 26px; }
+
+  /* the name across the close: a line box tall enough for its capitals */
+  .close__word { line-height: 1; padding-top: .04em; }
+</style>
+</head>
+<body>
+<!-- type: software (a free Windows program for urban, civil and traffic engineers)
+     deal: hero collage, nav nav-mega, close close-word, footer footer-columns, rhythm dark-band, buttons arrow,
+           mark: the client's own logo (stack dealt, replaced), ground sky (lit hero frame), palette: the client's own blue
+           and ground through start.mjs brand (the dealt teal palettes clash with the logo and every screen), type instrument
+           with IBM Plex Sans KR for Hangul
+     moments: pinned-chapters in #flow (two of the program's tools, one screen each, on the dark band) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">본문으로 건너뛰기</a>
+    <a class="nav__logo" href="#top"><img src="logo.svg" alt="" width="28" height="28">AzazaTool</a>
+    <nav class="nav__links" aria-label="주 메뉴">
+      <div class="nav__item">
+        <a class="nav__link" href="#tools">도구 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">SHP를 CAD로</p>
+              <a href="#tools">지적도<span>지번을 필지에 맞춰 넣은 도면</span></a>
+              <a href="#tools">용도지역 → CAD<span>색 해치 도면으로 바꾸기</span></a>
+              <a href="#tools">지목 · 소유구분 → CAD<span>필지별 색 해치 도면</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">조서</p>
+              <a href="#tools">토지조서<span>구역계로 편입 필지 조서</span></a>
+              <a href="#tools">농지 · 산지 조서<span>부담금 조서와 협의도</span></a>
+              <a href="#tools">가구 및 획지 조서<span>용도별 조서를 양식대로</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">도면 · 그림</p>
+              <a href="#app">도면 종합툴<span>도엽 합치기 · 좌표 변환</span></a>
+              <a href="#flow">현황분석<span>위치도와 현황도</span></a>
+              <a href="#tools">PPT 도우미<span>그림 교체 · 배치 정리</span></a>
+            </div>
+            <a class="menu-card span-3" href="#news">
+              <div class="panel"><img class="frame__img" src="launcher.png" alt="AzazaTool 첫 화면" loading="lazy" width="1600" height="1013"></div>
+              <span class="t-card">새 소식</span>
+              <span class="t-small muted">이번 달 바뀐 점</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#start">시작하기</a></div>
+      <div class="nav__item"><a class="nav__link" href="#news">새 소식</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">질문</a></div>
+      <div class="nav__item"><a class="nav__link" href="소개서.pdf">소개서</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/dlwlrmadltnsrks/Urban/releases/latest/download/AzazaTool-win64.zip">무료로 내려받기</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">도시·토목·교통 실무자를 위한 도면·조서 도구</h1>
+        <p class="hero__lead">지적·용도지역 SHP를 CAD 도면으로, 구역계 하나로 토지조서와 농지·산지 조서를 만듭니다. 윈도우 10/11에서 압축만 풀면 바로 씁니다.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/dlwlrmadltnsrks/Urban/releases/latest/download/AzazaTool-win64.zip">무료로 내려받기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="소개서.pdf">소개서 보기</a></div>
+        <p class="hero__proof">도구 12가지 · <span id="ver">최신 버전</span> · <span id="size">약 260MB</span> · 켤 때 자동 업데이트</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="AzazaTool 첫 화면과, 토지조서를 엑셀과 도면으로 저장한 결과 카드">
+        <div class="ly-piece ly-piece--main shot-win" aria-hidden="true">
+          <img src="launcher.png" alt="" width="1600" height="1013" fetchpriority="high" data-source="client" data-subject="AzazaTool 첫 화면">
+        </div>
+        <div class="ly-piece res-card" aria-hidden="true" data-ly-steps="700">
+          <div class="res-card__row"><h3>토지조서 만들기</h3><span class="res-chip" data-step data-step-at="4">저장됨</span></div>
+          <div class="res-card__line" data-step><i>✓</i><span>구역계 DXF 넣음</span></div>
+          <div class="res-card__line" data-step><i>✓</i><span>편입 필지 · 공시지가 조회</span></div>
+          <div class="res-card__line" data-step><i>✓</i><span>엑셀 조서 · CAD 도면 저장</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="app-h" class="span-5">도엽 9장을 도면 한 장으로</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>도면 종합툴은 수치지형도 도엽을 합치고, 레이어 범례를 정리하고, 좌표계를 바꿔 DXF나 DWG로 저장합니다. 표고·경사 분석도 같은 화면에서 합니다.</p>
+          <p><a class="link" href="#tools">도구 12가지 보기</a></p>
+        </div>
+      </div>
+      <div class="app-shot fill" role="img" aria-label="도면 종합툴: 도엽 9장을 합친 미리보기와 레이어 12개 목록">
+        <img src="drawing.png" alt="" width="1600" height="1012" loading="lazy" data-source="client" data-subject="도면 종합툴 화면">
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="tools" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="tools-h">한 프로그램에 도구 12가지. <span class="muted">작업하던 파일을 끌어다 놓으면 시작합니다.</span></h2>
+        </div>
+      <div class="grid grid--top">
+        <div class="tool-group span-4">
+          <p class="t-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg>SHP를 CAD 도면으로</p>
+          <ul class="tool-list">
+            <li><b>지적도</b><span>필지 방향·크기에 맞춰 지번을 넣은 DXF·DWG</span></li>
+            <li><b>용도지역 → CAD</b><span>용도지역 SHP를 색 해치 도면으로</span></li>
+            <li><b>지목 → CAD</b><span>연속지적도를 지목별 색 해치 도면으로</span></li>
+            <li><b>소유구분 → CAD</b><span>국유지·공유지·사유지를 색 해치 도면으로</span></li>
+          </ul>
+        </div>
+        <div class="tool-group span-4">
+          <p class="t-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg>조서</p>
+          <ul class="tool-list">
+            <li><b>토지조서</b><span>구역계만 넣으면 편입 필지 조서를 엑셀로</span></li>
+            <li><b>농지 · 산지 조서 <span class="beta">베타</span></b><span>농지보전부담금·대체산림자원조성비 조서와 협의도</span></li>
+            <li><b>가구 및 획지 조서 <span class="beta">베타</span></b><span>토지이용계획 CAD에서 용도별 조서를 양식대로</span></li>
+            <li><b>관리계획도 <span class="beta">베타</span></b><span>도시관리계획 기정도 CAD와 결정조서</span></li>
+          </ul>
+        </div>
+        <div class="tool-group span-4">
+          <p class="t-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>도면 · 그림</p>
+          <ul class="tool-list">
+            <li><b>도면 종합툴</b><span>도엽 합치기, 좌표 변환, 표고·경사 분석</span></li>
+            <li><b>도로 중심선 <span class="beta">베타</span></b><span>도로 경계 폭 정중앙에 도로마다 한 줄</span></li>
+            <li><b>현황분석</b><span>위치도·토지이용·지목 현황도를 SVG·PNG로</span></li>
+            <li><b>PPT 도우미</b><span>열린 PPT의 그림 교체·배치·크기 정리</span></li>
+          </ul>
+        </div>
+      </div>
+      </div>
+      <div class="panel dg-panel fill" data-dg-still>
+        <div class="dg" data-diagram><script type="application/json">{"layout":"fanin","alt":"지적 SHP, 용도지역 SHP, 구역계 DXF, 수치지형도 도엽, 토지대장 PDF, 발표 자료 PPT가 AzazaTool로 들어가 CAD 도면과 엑셀 조서로 나옵니다.","sources":[{"label":"지적 SHP","icon":"ui:map","sub":"연속지적도"},{"label":"용도지역 SHP","icon":"ui:layers","sub":"브이월드 · 지자체"},{"label":"구역계","icon":"si:autocad","sub":"DXF · DWG"},{"label":"수치지형도","icon":"ui:grid-3x3","sub":"도엽"},{"label":"토지대장","icon":"pdf","sub":"PDF"},{"label":"발표 자료","icon":"pptx","sub":"PPT"}],"target":{"label":"AzazaTool","icon":"ui:wrench"},"then":{"label":"도면 · 조서","icon":"xlsx","meta":"DXF · XLSX · SVG"}}</script></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="flow" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="flow-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="flow-h">구역계를 넣으면 도면이 나옵니다</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>위치도를 클릭 몇 번에</h3>
+            <p>현황분석에 구역계를 넣으면 주변 철도·도로·반경을 알아서 그립니다. SVG로 저장하면 PPT에서 그룹을 풀어 그대로 고칠 수 있습니다.</p>
+            <figure class="mo-pc__visual"><img src="status.png" alt="현황분석 화면: 구역계 주변 철도와 도로를 그린 위치도" width="1600" height="1012" loading="lazy" data-source="client" data-subject="현황분석 화면"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>용도지역 SHP를 색 해치 도면으로</h3>
+            <p>용도지역·지목·소유구분 SHP를 코드별 레이어와 색 해치로 바꿉니다. 필지는 그룹으로 묶여 CAD에서 분해 없이 바로 고칩니다.</p>
+            <figure class="mo-pc__visual"><img src="zone.png" alt="용도지역 → CAD 화면: 용도지역별 색 해치 미리보기" width="1600" height="1012" loading="lazy" data-source="client" data-subject="용도지역 → CAD 화면"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="news" style="--hm: 2" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5">
+          <h2 id="news-h">새 소식</h2>
+          <p>새 버전은 프로그램을 켤 때 받아 두고, 닫을 때 바뀝니다. 따로 내려받지 않아도 됩니다.</p>
+          <p><a class="link" href="news.html">지난 소식 전체 보기</a></p>
+          <div class="news-shot"><img src="launcher-news.png" alt="AzazaTool 첫 화면 오른쪽의 새 소식 목록" width="380" height="710" loading="lazy" data-source="client" data-subject="프로그램 안의 새 소식 목록"></div>
+        </div>
+        <ul class="rel span-6 start-7">
+          <li><span class="rel__v">1.5.46<time datetime="2026-12">2026년 12월</time></span><p>PPT 도우미 그림 글자 읽기: 글머리 문단, 빠진 글자, 띄어쓰기, 글자색과 굵기를 바르게 읽습니다.</p></li>
+          <li><span class="rel__v">1.5.45<time datetime="2026-12">2026년 12월</time></span><p>PPT 도우미 그림 바꾸기: 구역계 파일에 구역이 여러 개이거나 그림에서 구역계가 잘려 있어도 맞춥니다.</p></li>
+          <li><span class="rel__v">1.5.44<time datetime="2026-12">2026년 12월</time></span><p>관리계획도: 결정고시를 브이월드 고시 일련번호로 바로 찾고, 도장을 블록과 속성으로 넣습니다.</p></li>
+          <li><span class="rel__v">1.5.43<time datetime="2026-12">2026년 12월</time></span><p>토지조서·농지·산지 조서: 개별공시지가가 1월 1일 기준인지 7월 1일 기준인지 표시합니다.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="start-h">설치 없이 3단계로 시작</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <span class="step-num">1</span>
+          <h3>내려받기</h3>
+          <p>내려받기 버튼은 늘 최신 버전의 압축 파일을 받습니다.</p>
+          <div class="panel step-panel" role="img" aria-label="압축 파일 AzazaTool-win64.zip"><span class="step-file"><img data-icon="zip" src="assets/icons/zip.svg" alt="" width="56" height="56"><span>AzazaTool-win64.zip</span></span></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">2</span>
+          <h3>압축 풀고 실행</h3>
+          <p>모두 압축 풀기 → AzazaTool.exe. “PC 보호” 창이 뜨면 추가 정보 → 실행.</p>
+          <div class="panel step-panel" role="img" aria-label="윈도우에서 여는 AzazaTool.exe"><span class="step-file"><img data-icon="windows" src="assets/icons/windows.svg" alt="" width="56" height="56"><span>AzazaTool.exe</span></span></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">3</span>
+          <h3>회원가입</h3>
+          <p>이름·업계·아이디·비밀번호로 가입합니다. 허가가 나면 다음부터 자동 로그인됩니다.</p>
+          <div class="panel step-panel" role="img" aria-label="AzazaTool 로고"><span class="step-file"><img src="logo.svg" alt="" width="56" height="56"><span>AzazaTool 로그인</span></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">자주 묻는 질문</h2>
+          <p>답이 없으면 메일로 물어보세요. 사용설명서에 도구마다 화면과 순서가 있습니다.</p>
+          <p><a class="link" href="mailto:azazahhlim@naver.com">메일로 문의하기</a></p>
+          <p><a class="link" href="사용설명서.pdf">사용설명서 받기</a></p>
+          <div class="faq-marks" aria-label="필요한 프로그램">
+            <span class="ic-tile"><img data-icon="windows" src="assets/icons/windows.svg" alt="Windows" width="26" height="26"></span>
+            <span class="ic-tile"><img data-icon="si:autocad" src="assets/icons/autocad.svg" alt="AutoCAD" width="26" height="26"></span>
+            <span class="ic-tile"><img data-icon="microsoft-edge" src="assets/icons/microsoft-edge.svg" alt="Microsoft Edge" width="26" height="26"></span>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>정말 무료인가요?</h3><p>네. 회원가입만 하면 모든 도구를 무료로 씁니다.</p></div>
+          <div class="faq__item"><h3>PC 몇 대에서 쓸 수 있나요?</h3><p>한 계정으로 2대까지입니다. 3번째 PC에서 로그인하면 가장 오래 안 쓴 PC가 로그아웃됩니다. 인터넷이 끊겨도 마지막 확인 뒤 14일까지 씁니다.</p></div>
+          <div class="faq__item"><h3>DWG 파일도 되나요?</h3><p>PC에 AutoCAD(LT 제외)나 무료 ODA File Converter가 있으면 DWG를 읽고 씁니다. 없으면 DXF로 작업합니다.</p></div>
+          <div class="faq__item"><h3>예전 ‘도면 종합툴’(DrawingTool.exe)은요?</h3><p>켜면 AzazaTool로 자동 업데이트됩니다. 쓰던 바로가기와 로그인 정보도 그대로입니다.</p></div>
+          <div class="faq__item"><h3>첫 화면이 하얗게 나와요</h3><p>Microsoft Edge WebView2가 없는 PC에서는 간단한 화면으로 열립니다. 기능은 같습니다.</p></div>
+          <div class="faq__item"><h3>탈퇴하면 정보는 어떻게 되나요?</h3><p>설정 → 계정 → 회원 탈퇴를 누르면 서버의 내 정보가 바로 모두 지워집니다. <a href="privacy.html">개인정보 처리 안내</a></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">AzazaTool 무료로 내려받기</h2><p class="t-lead">윈도우 10/11 · 설치 없이 압축 풀고 실행 · 가입하면 무료</p></div>
+        <a class="btn btn--primary" href="https://github.com/dlwlrmadltnsrks/Urban/releases/latest/download/AzazaTool-win64.zip">무료로 내려받기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">AzazaTool</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="logo.svg" alt="" width="28" height="28">AzazaTool</a>
+          <p class="footer__lede">도시·토목·교통 실무 도구</p>
+        </div>
+        <div class="span-2 footer__col"><h3>도구</h3><ul><li><a href="#tools">도구 12가지</a></li><li><a href="#app">도면 종합툴</a></li><li><a href="#flow">현황분석</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>시작하기</h3><ul><li><a href="#start">설치 방법</a></li><li><a href="소개서.pdf">소개서</a></li><li><a href="사용설명서.pdf">사용설명서</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>새 소식</h3><ul><li><a href="#news">최근 버전</a></li><li><a href="news.html">지난 소식</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>질문</h3><ul><li><a href="#faq">자주 묻는 질문</a></li><li><a href="mailto:azazahhlim@naver.com">메일 문의</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 AzazaTool &nbsp; <a href="privacy.html">개인정보 처리 안내</a></span>
+        <div class="socials"></div>
+        <span class="credits">제품 이름과 로고는 각 소유자의 상표입니다</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="빠른 메뉴">
+  <a class="btn btn--primary" href="https://github.com/dlwlrmadltnsrks/Urban/releases/latest/download/AzazaTool-win64.zip">무료로 내려받기</a>
+</nav>
+
 <script>
 fetch("https://api.github.com/repos/dlwlrmadltnsrks/Urban/releases/latest").then(r => r.ok ? r.json() : null).then(rel => {
   if (!rel) return;
@@ -165,4 +402,9 @@ fetch("https://api.github.com/repos/dlwlrmadltnsrks/Urban/releases/latest").then
   if (a) document.getElementById("size").textContent = "약 " + Math.round(a.size / 1e6) + "MB";
 }).catch(() => {});
 </script>
-</body></html>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
